@@ -50,3 +50,15 @@ public class HelloWorld extends HttpServelt{
 ! Servlet class는 HttpServelt의 자식클래스이다.
 ```
 
+
+
+
+servlet 클래스는 httpservlet 클래스를 상속받음
+
+```
+servlet (interface)            ## 여기가 조상임
+       |
+genericServlet (abstract)  
+       |
+ httpServlet
+```

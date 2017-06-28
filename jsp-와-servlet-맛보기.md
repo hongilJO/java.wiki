@@ -62,3 +62,22 @@ genericServlet (abstract)
        |
  httpServlet
 ```
+
+![servlet](https://user-images.githubusercontent.com/11649855/27636129-f829564e-5c44-11e7-8ff2-dfc3072e9cda.PNG)
+
+### 서블릿 작동순서
+
+브라우저에서 요청을 하면 웹서버가 이를 받고 뒷단의 웹어플리케이션 서버(was)에 보낸다. was는 담당 servlet 컨테이너를 생성하고 요청 한개당 하나의 쓰레드를 생성하여 이를 처리한다. 요청 개수의 따라 생성된 쓰레드들은 하나의 servlet 객체를 공유하여 요청을 처리한다.
+이보다 옛날에 나온 cgi 서버도 있는데 애내들은 요청 한개당 객체를 한개씩 생성하여 이를 처리한다. 그래서 많은 요청이 들어올 경우 메모리에 생성된 객체들이 많이 상주해서 부하가 많이 걸려 처리 속도가 안난다. servlet 컨테이너는 쓰레드들 끼리 하나의 객체를 공유하여 처리 하기 때문에 자원이 보다 덜들고 속도가 빠르다. 
+
+![default](https://user-images.githubusercontent.com/11649855/27636511-e222f65a-5c46-11e7-93c9-15fc089099d9.PNG)
+
+### 서블릿 생성주기
+
+최초 요청시 객체가 만들어지고 메모리에 로딩된다. init() 이후에 요청이 들어올때마다 service(), doGet(), doPost() 를 호출한다. 이때 만들어진 한 개의 객체에서 이를 처리한다. 이후에 서버가 재시작 하거나 servlet 클래스가 변경 될 경우에 destory() 되어 사라진다.
+
+![servlet](https://user-images.githubusercontent.com/11649855/27638107-08749d12-5c4d-11e7-9f13-73b39e1e54c7.PNG)
+
+### 서블릿 선 후 처리
+
+서블릿 실행 순서 1. 생성자 -> 2. @PostConstruct -> 3. init() -> 4. doGet(), doPost() -> 5. destory() -> 6. @PreDetroy 

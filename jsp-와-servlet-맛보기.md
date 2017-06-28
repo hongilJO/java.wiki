@@ -70,6 +70,37 @@ genericServlet (abstract)
 브라우저에서 요청을 하면 웹서버가 이를 받고 뒷단의 웹어플리케이션 서버(was)에 보낸다. was는 담당 servlet 컨테이너를 생성하고 요청 한개당 하나의 쓰레드를 생성하여 이를 처리한다. 요청 개수의 따라 생성된 쓰레드들은 하나의 servlet 객체를 공유하여 요청을 처리한다.
 이보다 옛날에 나온 cgi 서버도 있는데 애내들은 요청 한개당 객체를 한개씩 생성하여 이를 처리한다. 그래서 많은 요청이 들어올 경우 메모리에 생성된 객체들이 많이 상주해서 부하가 많이 걸려 처리 속도가 안난다. servlet 컨테이너는 쓰레드들 끼리 하나의 객체를 공유하여 처리 하기 때문에 자원이 보다 덜들고 속도가 빠르다. 
 
+**Servlet 인터페이스의 service() 메소드가 클라이언트의 HTTP 메소드(GET, POST등)를 참조하여 doGet() 또는 doPost()를 호출합니다.**
+```
+Servlet 인터페이스
+
+(javax.servlet.Servlet)
+Servlet 인터페이스를 보면 알겠지만, 모든 서블릿은 다섯 가지 메소드를 가져야 합니다. 이 중 굵게 쓴 것 3개가 생명주기(라이프사이클) 메소드입니다.
+**service(ServletRequest, ServletResponse)**
+**init(ServletConfig)**
+**destroy()**
+getServletConfig()
+getServletInfo()
+
+-----------------------------------------------------------------------------
+
+GenericServlet 클래스
+
+(javax.servlet.GenericServlet)
+GenericServlet은 추상 클래스입니다. 필요한 대부분의 서블릿 메소드를 구현했으며, 여기에는 Servlet 인터페이스에 정의된 것도 있습니다. 이 클래스를 상속받아 클래스를 생성할 일은 거의 없을 겁니다. 하지만 대부분 서블릿의 '서블릿 행위'라고 하는 것들이 바로 이 클래스로부터 나왔다는 것은 기억하세요.
+service(ServletRequest, ServletResponse)
+init(ServletConfig)
+init()
+destroy()
+getServletConfig()
+getServletInfo()
+getInitParameter(String)
+getInitParameterNames()
+getServletContext()
+log(String)
+log(String, Throwable)
+
+```
 ![default](https://user-images.githubusercontent.com/11649855/27636511-e222f65a-5c46-11e7-93c9-15fc089099d9.PNG)
 
 ### 서블릿 생성주기

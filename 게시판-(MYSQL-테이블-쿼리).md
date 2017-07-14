@@ -1,8 +1,10 @@
 데이터베이스 이동
-use jsp_test;
+
+```use jsp_test;```
 
 테이블 생성
-CREATE TABLE mvc_board (
+
+```CREATE TABLE mvc_board (
 
     bId INT AUTO_INCREMENT PRIMARY KEY,                     // board ID
     bName VARCHAR (20),                                     // 작성자
@@ -13,4 +15,4 @@ CREATE TABLE mvc_board (
     bGroup SMALLINT,                                        
     bStep SMALLINT,
     bIndent SMALLINT
-);
+);```

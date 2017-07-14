@@ -4,8 +4,8 @@
 
 테이블 생성
 
-``` CREATE TABLE mvc_board (
-
+``` 
+    CREATE TABLE mvc_board (
     bId INT AUTO_INCREMENT PRIMARY KEY,                     // board ID
     bName VARCHAR (20),                                     // 작성자
     bTitle VARCHAR (50),                                    // 게시글 제목

@@ -17,3 +17,8 @@
     bIndent SMALLINT
 );
 ```
+
+
+구현 흐름도 (mvc 2모델)
+
+![default](https://user-images.githubusercontent.com/11649855/28216456-c11c6934-68ec-11e7-9dd7-339960798e72.PNG)

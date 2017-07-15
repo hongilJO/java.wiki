@@ -40,7 +40,25 @@ DELETE FROM 테이블명 [WHERE 조건식] [ORDER BY ASC|DESC][LIMIT 행수]
 예2) DELETE FROM  inventory WHERE id=1;
 예3) DELETE FROM  inventory WHERE item_qty <100 OREDR BY ASC LIMIT 1;
 ```
+```
+오름차순
+값이 적은 것부터 큰 순서데로 정렬하는 것을 지칭함
 
+오름차순 사용 방법
+SELECT * FROM 테이블명 ORDER BY 정렬기준이 될 필드명 ASC;
+
+사용예시
+SELECT * FROM IF_EXTDATA ORDER BY SITE_ID ASC;
+
+내림차순
+값이 큰 것부터 작은 순서데로 정렬하는 것을 지칭함
+
+내림차순 사용 방법
+SELECT * FROM 테이블명 ORDER BY 정렬기준이 될 필드명 DESC;
+
+사용예시
+SELECT * FROM IF_EXTDATA ORDER BY SITE_ID DESC;
+```
 
 구현 흐름도 (mvc 2모델)
 
